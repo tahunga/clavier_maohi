@@ -29,6 +29,7 @@ public final class CapsModeUtils {
      */
     private static boolean isStartPunctuation(final int codePoint) {
         return (codePoint == Constants.CODE_DOUBLE_QUOTE || codePoint == Constants.CODE_SINGLE_QUOTE
+                || codePoint == 0x02BB // ʻeta: the letter after it takes the capital
                 || codePoint == Constants.CODE_INVERTED_QUESTION_MARK
                 || codePoint == Constants.CODE_INVERTED_EXCLAMATION_MARK
                 || Character.getType(codePoint) == Character.START_PUNCTUATION);

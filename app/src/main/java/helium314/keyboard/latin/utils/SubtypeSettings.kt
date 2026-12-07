@@ -224,11 +224,13 @@ object SubtypeSettings {
                 ?: LocaleUtils.getBestMatch(locale, resourceSubtypesByLocale.keys) {it}?.let { resourceSubtypesByLocale[it] }
             subtypesOfLocale?.firstOrNull()
         }
-        if (subtypes.isEmpty()) {
+        // Clavier Māʻohi: Māʻohi comes first and French is always there, whatever the system languages
+        resourceSubtypesByLocale[Locale.forLanguageTag("ty")]?.firstOrNull()?.let { systemSubtypes.add(it) }
+        resourceSubtypesByLocale[Locale.FRENCH]?.firstOrNull()?.let { systemSubtypes.add(it) }
+        subtypes.forEach { if (it !in systemSubtypes) systemSubtypes.add(it) }
+        if (systemSubtypes.isEmpty()) {
             // hardcoded fallback to en-US for weird cases
             systemSubtypes.add(resourceSubtypesByLocale[Locale.US]!!.first())
-        } else {
-            systemSubtypes.addAll(subtypes)
         }
         return systemSubtypes
     }

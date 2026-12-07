@@ -435,6 +435,12 @@ public final class RichInputConnection implements PrivateCommandPerformer {
         if (!isConnected()) {
             return Constants.TextUtils.CAP_MODE_OFF;
         }
+        if (mComposingText.length() == 1 && mComposingText.charAt(0) == '\u02BB' && !hasSpaceBefore) {
+            // Clavier Māʻohi: a word that so far is only a ʻeta keeps the caps mode of its position,
+            // so the first vowel is capitalized (ʻIa ora na)
+            return CapsModeUtils.getCapsMode(mCommittedTextBeforeComposingText.toString(), inputType,
+                    spacingAndPunctuations, false);
+        }
         if (!TextUtils.isEmpty(mComposingText)) {
             if (hasSpaceBefore) {
                 // If we have some composing text and a space before, then we should have

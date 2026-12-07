@@ -22,6 +22,15 @@
         android:supportsInlineSuggestions="true"
         tools:targetApi="r">
     <subtype android:icon="@drawable/ic_ime_switcher"
+        android:label="@string/subtype_generic"
+        android:subtypeId="0x4d414f48"
+        android:imeSubtypeLocale="ty"
+        android:languageTag="ty"
+        android:imeSubtypeMode="keyboard"
+        android:imeSubtypeExtraValue="KeyboardLayoutSet=MAIN:maohi,AsciiCapable,EmojiCapable"
+        android:isAsciiCapable="true"
+    />
+    <subtype android:icon="@drawable/ic_ime_switcher"
         android:label="@string/subtype_en_US"
         android:subtypeId="0xc9194f98"
         android:imeSubtypeLocale="en_US"
@@ -396,7 +405,7 @@
         android:imeSubtypeLocale="fr"
         android:languageTag="fr"
         android:imeSubtypeMode="keyboard"
-        android:imeSubtypeExtraValue="KeyboardLayoutSet=MAIN:azerty,AsciiCapable,SupportTouchPositionCorrection,EmojiCapable"
+        android:imeSubtypeExtraValue="KeyboardLayoutSet=MAIN:francais,AsciiCapable,SupportTouchPositionCorrection,EmojiCapable"
         android:isAsciiCapable="true"
     />
     <subtype android:icon="@drawable/ic_ime_switcher"
