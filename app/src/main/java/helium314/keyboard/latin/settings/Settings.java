@@ -125,6 +125,8 @@ public final class Settings implements SharedPreferences.OnSharedPreferenceChang
     public static final String PREF_AUTOSPACE_BEFORE_GESTURE_TYPING = "autospace_before_gesture_typing";
     public static final String PREF_SHIFT_REMOVES_AUTOSPACE = "shift_removes_autospace";
     public static final String PREF_ALWAYS_INCOGNITO_MODE = "always_incognito_mode";
+    public static final String PREF_MAOHI_COMPACT = "maohi_compact_mode";
+    public static final float MAOHI_COMPACT_FACTOR = 0.8f;
     public static final String PREF_BIGRAM_PREDICTIONS = "next_word_prediction";
     public static final String PREF_SUGGEST_PUNCTUATION = "suggest_punctuation";
     public static final String PREF_PUNCTUATION_SUGGESTIONS = "punctuation_suggestions";
@@ -345,6 +347,11 @@ public final class Settings implements SharedPreferences.OnSharedPreferenceChang
 
     public static int readDefaultGestureFastTypingCooldown(final Resources res) {
         return res.getInteger(R.integer.config_gesture_static_time_threshold_after_fast_typing);
+    }
+
+    public void toggleCompactMode() {
+        final boolean oldValue = mPrefs.getBoolean(PREF_MAOHI_COMPACT, false);
+        mPrefs.edit().putBoolean(PREF_MAOHI_COMPACT, !oldValue).apply();
     }
 
     public void toggleAlwaysIncognitoMode() {
