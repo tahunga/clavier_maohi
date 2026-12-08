@@ -251,6 +251,19 @@ object SubtypeSettings {
     // requires loadResourceSubtypes to be called before
     private fun loadEnabledSubtypes(context: Context) {
         val prefs = context.prefs()
+        if (prefs.getString(Settings.PREF_ENABLED_SUBTYPES, Defaults.PREF_ENABLED_SUBTYPES)!!.isEmpty()) {
+            // Clavier Māʻohi: on first start, Māʻohi and French are explicitly enabled (suggestions need this)
+            val maohi = resourceSubtypesByLocale[Locale.forLanguageTag("ty")]?.firstOrNull()
+            val french = resourceSubtypesByLocale[Locale.FRENCH]?.firstOrNull()
+            val firstRun = listOfNotNull(maohi, french)
+            if (firstRun.isNotEmpty()) {
+                prefs.edit {
+                    putString(Settings.PREF_ENABLED_SUBTYPES, createPrefSubtypes(firstRun.map { it.toSettingsSubtype() }))
+                    if (maohi != null && prefs.getString(Settings.PREF_SELECTED_SUBTYPE, Defaults.PREF_SELECTED_SUBTYPE)!!.isEmpty())
+                        putString(Settings.PREF_SELECTED_SUBTYPE, maohi.toSettingsSubtype().toPref())
+                }
+            }
+        }
         val settingsSubtypes = createSettingsSubtypes(prefs.getString(Settings.PREF_ENABLED_SUBTYPES, Defaults.PREF_ENABLED_SUBTYPES)!!)
         for (settingsSubtype in settingsSubtypes) {
             if (settingsSubtype.isAdditionalSubtype(prefs)) {

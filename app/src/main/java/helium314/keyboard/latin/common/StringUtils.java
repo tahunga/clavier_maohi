@@ -67,6 +67,10 @@ public final class StringUtils {
     @NonNull
     public static String capitalizeFirstCodePoint(@NonNull final String s,
                                                   @NonNull final Locale locale) {
+        if (s.length() > 1 && s.charAt(0) == '\u02BB') {
+            // Clavier Māʻohi: the capital goes on the letter after a leading ʻeta
+            return "\u02BB" + capitalizeFirstCodePoint(s.substring(1), locale);
+        }
         if (s.length() <= 1) {
             return s.toUpperCase(getLocaleUsedForToTitleCase(locale));
         }
@@ -80,6 +84,9 @@ public final class StringUtils {
     @NonNull
     public static String capitalizeFirstAndDowncaseRest(@NonNull final String s,
                                                         @NonNull final Locale locale) {
+        if (s.length() > 1 && s.charAt(0) == '\u02BB') {
+            return "\u02BB" + capitalizeFirstAndDowncaseRest(s.substring(1), locale);
+        }
         if (s.length() <= 1) {
             return s.toUpperCase(getLocaleUsedForToTitleCase(locale));
         }

@@ -182,6 +182,7 @@ object LocaleUtils {
         val languageTag = toLanguageTag()
         if (languageTag == SubtypeLocaleUtils.NO_LANGUAGE)
             return resources.getString(R.string.subtype_no_language)
+        if (languageTag == "ty") return "Māʻohi" // Clavier Māʻohi: same name everywhere
 
         val overrideResId = when (languageTag) {
             "en-US" -> R.string.subtype_en_US

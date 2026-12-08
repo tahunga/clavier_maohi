@@ -211,7 +211,10 @@ public final class WordComposer {
                     mInputPointers.addPointerAt(newIndex, keyX, keyY, 0, 0);
                 }
             }
-            if (0 == newIndex) {
+            // Clavier Māʻohi: after a leading ʻeta, the next letter is the one that carries the capital
+            final boolean afterLeadingEta = 1 == newIndex && mTypedWordCache != null
+                    && mTypedWordCache.length() > 0 && mTypedWordCache.charAt(0) == '\u02BB';
+            if (0 == newIndex || afterLeadingEta) {
                 mIsOnlyFirstCharCapitalized = Character.isUpperCase(primaryCode);
             } else {
                 mIsOnlyFirstCharCapitalized = mIsOnlyFirstCharCapitalized
